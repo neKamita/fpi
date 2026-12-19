@@ -149,7 +149,7 @@ for single in ("file", "folder", "folderExpanded", "rootFolder", "rootFolderExpa
 
 json.dump(theme, open(os.path.join(OUT, "orzu-icons.json"), "w"), indent=1)
 json.dump({
-    "name": "orzu-icons", "displayName": "Orzu Icons", "version": "0.2.0",
+    "name": "orzu-icons", "displayName": "Orzu Icons", "version": "0.2.1",
     "publisher": "local", "engines": {"vscode": "^1.80.0"},
     "license": "MIT",
     "contributes": {"iconThemes": [{"id": "orzu-icons", "label": "Orzu Icons",

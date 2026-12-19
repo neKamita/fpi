@@ -57,12 +57,17 @@ ICONS = {
                 + stroke("M4.6 3.8c-1 0-1.4.5-1.4 1.3v1.5c0 .7-.4 1.4-1 1.4.6 0 1 .7 1 1.4v1.5c0 .8.4 1.3 1.4 1.3"
                          "M11.4 3.8c1 0 1.4.5 1.4 1.3v1.5c0 .7.4 1.4 1 1.4-.6 0-1 .7-1 1.4v1.5c0 .8-.4 1.3-1.4 1.3", tone(BLUE, "base"), 1.3)
                 + stroke("M7 5v6h2.4", tone(BLUE, "light"), 1.7)),
-    # svg: a vector pen curve with two anchor nodes and a handle
-    "svg": svg(stroke("M3 12.5C3.5 6.5 9.5 3.5 13 3.5", tone(AMBER, "base"), 2.3)
-               + stroke("M3 12.5 7 8.4", tone(AMBER, "dark"), 1.1)
-               + f'<rect x="1.2" y="10.7" width="3.6" height="3.6" rx="1" fill="{tone(AMBER, "light")}"/>'
-               + f'<rect x="11.2" y="1.7" width="3.6" height="3.6" rx="1" fill="{tone(AMBER, "light")}"/>'
-               + f'<circle cx="7.3" cy="8.1" r="1.5" fill="{tone(AMBER, "base")}"/>'),
+    # svg: the eight-node star of the SVG mark: four bold spokes with round nodes, a ring in the middle
+    "svg": svg(stroke("M8 2.2V13.8M2.2 8H13.8M3.9 3.9l8.2 8.2M12.1 3.9l-8.2 8.2", tone(AMBER, "dark"), 1.5)
+               + "".join(f'<circle cx="{x}" cy="{y}" r="1.85" fill="{tone(AMBER, "light")}"/>'
+                         for x, y in ((8, 2.2), (8, 13.8), (2.2, 8), (13.8, 8),
+                                      (3.9, 3.9), (12.1, 12.1), (12.1, 3.9), (3.9, 12.1)))
+               + f'<circle cx="8" cy="8" r="2.2" fill="{tone(AMBER, "base")}"/>'),
+    # console (sh, bash, zsh): a terminal window with a prompt chevron and a cursor
+    "console": svg(f'<rect x="0.9" y="1.9" width="14.2" height="12.2" rx="3" fill="{tone(GREEN, "plate")}"'
+                   f' stroke="{tone(GREEN, "dark")}" stroke-width="1.1"/>'
+                   + stroke("M4.2 6 6.6 8.1 4.2 10.2", tone(GREEN, "light"), 1.7)
+                   + stroke("M8.6 10.4h3.2", tone(GREEN, "base"), 1.7)),
     # docker: a rounded hull with a stack of containers
     "docker": svg(f'<path d="M1 8.6h12.4c.6-.9 1.4-1.3 2.3-1.2-.2 3.7-3.2 6.6-7.6 6.6-4 0-6.2-2.3-6.9-5.4z" fill="{tone(BLUE, "base")}"/>'
                   + "".join(f'<rect x="{x}" y="{y}" width="2.4" height="2.2" rx=".6" fill="{tone(BLUE, c)}"/>'

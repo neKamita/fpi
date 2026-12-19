@@ -35,6 +35,12 @@ Twenty colour themes ship with the icons: **Teal**, **Palenight**, **Darker**, *
 version. Every theme has its own accent colour, used for tabs, badges and text selection
 (the editor, the terminal and agent panels such as Claude Code).
 
+![The ten colour themes with their accent folders](https://raw.githubusercontent.com/neKamita/fpi/main/images/themes.png)
+
+High Contrast versions:
+
+![The high-contrast colour themes](https://raw.githubusercontent.com/neKamita/fpi/main/images/themes-hc.png)
+
 **Folders follow the theme.** With an FPI icon theme selected, picking an FPI colour theme switches the
 icons to a set whose folders are painted in that theme's accent. With any other colour theme
 the folders keep the default FPI colours. For the default colours everywhere (icons only), set
