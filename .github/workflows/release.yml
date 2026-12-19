@@ -1,0 +1,31 @@
+# Publishes the .vsix attached to a GitHub release to Open VSX with trusted publishing (OIDC):
+# no stored token; the run's GitHub ID token is exchanged for a short-lived Open VSX token.
+# The theme is built locally (build.py + package.py need the vendored sources, which are not in git),
+# then released with:  gh release create v<version> fpi-<version>.vsix
+name: release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Download the release .vsix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ github.event.release.tag_name }}" --repo "${{ github.repository }}" --pattern 'fpi-*.vsix'
+          ls -l fpi-*.vsix
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx@1.3.0 publish fpi-*.vsix --trusted-publishing
