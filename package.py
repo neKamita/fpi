@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(ROOT, "theme")
 
-PUBLISHER = os.environ.get("ORZU_PUBLISHER", "neKamita")  # published as FPI; the local manual install keeps "local.orzu-icons"
+PUBLISHER = os.environ.get("ORZU_PUBLISHER", "nekamita")  # Open VSX namespace is lowercase  # published as FPI; the local manual install keeps "local.orzu-icons"
 DESCRIPTION = "Flat, bold file and folder icons with light-theme variants"
 
 pkg = json.load(open(os.path.join(THEME, "package.json")))
