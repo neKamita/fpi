@@ -185,52 +185,60 @@ if bad_folders:
     raise SystemExit(f"folder restyle failed for {len(bad_folders)} icons, theme left unchanged: {bad_folders[:5]}")
 
 
-# light editor themes: a translucent plate lets the light background wash out the light letters, so every
-# plate icon gets a "_light" copy with a solid, darker plate; the theme's "light" section points at those
-def light_copy(text):
-    import colorsys as cs
-    import xml.etree.ElementTree as ET2
-    ET2.register_namespace("", "http://www.w3.org/2000/svg")
-    root = ET2.fromstring(text)
-    hit = False
-    for el in root.iter():
-        if el.get("fill-opacity") in ("0.4", ".4") or el.get("opacity") == "0.4":
-            fill = el.get("fill", "")
-            if fill.startswith("#") and len(fill) == 7:
-                r, g, b = (int(fill[i:i + 2], 16) / 255 for i in (1, 3, 5))
-                h, l, s = cs.rgb_to_hls(r, g, b)
-                el.set("fill", "#%02x%02x%02x" % tuple(round(c * 255) for c in cs.hls_to_rgb(h, 0.30, min(s, 0.7))))
-            for a in ("fill-opacity", "opacity", "stroke", "stroke-opacity"):
-                el.attrib.pop(a, None)
-            hit = True
-    return ET2.tostring(root, encoding="unicode") if hit else None
+# light editor themes (flow deep-light rule): every icon gets a "_lightbg" copy with all colours one step darker,
+# keeping their order (details stay distinguishable) and their opacity; the theme's "light" section points at them
+import re as _re
+import colorsys as _cs
+
+LIGHT_BG = "#f3f3f3"
 
 
-light_defs = {}
+def _darker(m, folder=False):
+    hx = m.group(0)
+    if hx.lower() == "#14141c":  # our "editor background" gap colour follows the background
+        return LIGHT_BG
+    r, g, b = (int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, l, s = _cs.rgb_to_hls(r, g, b)
+    if l > 0.97 and s < 0.1:
+        return hx  # pure white highlights stay white, like flow's
+    # files a bit darker (letters on a translucent plate), folders milder (flow's light folders are mid tones)
+    l2 = 0.14 + 0.55 * l if folder else 0.04 + 0.52 * l
+    return "#%02x%02x%02x" % tuple(round(c * 255) for c in _cs.hls_to_rgb(h, l2, min(1.0, s * 1.05)))
+
+
+def light_copy(text, folder=False):
+    out = _re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: _darker(m, folder), text)
+    return out if out != text else None
+
+
+light_defs, done = {}, {}
 for key, dv in list(defs.items()):
     name = dv["iconPath"][len("./icons/"):]
-    if "folder" in name or name.endswith("_light.svg"):
+    if name.endswith(("_light.svg", "_lightbg.svg")):
         continue
-    p = os.path.join(OUT, "icons", name)
-    lt = light_copy(open(p, encoding="utf-8").read()) if os.path.exists(p) else None
-    if lt:
-        lname = name[:-4] + "_lightbg.svg"
-        with open(os.path.join(OUT, "icons", lname), "w", encoding="utf-8") as fh:
-            fh.write(lt)
+    if name not in done:
+        p = os.path.join(OUT, "icons", name)
+        lt = light_copy(open(p, encoding="utf-8").read(), "folder" in name) if os.path.exists(p) else None
+        done[name] = None
+        if lt:
+            lname = name[:-4] + "_lightbg.svg"
+            with open(os.path.join(OUT, "icons", lname), "w", encoding="utf-8") as fh:
+                fh.write(lt)
+            done[name] = "./icons/" + lname
+    if done[name]:
         light_defs[key] = key + "_lightbg"
-        defs[key + "_lightbg"] = {"iconPath": "./icons/" + lname}
+        defs[key + "_lightbg"] = {"iconPath": done[name]}
 if light_defs:
-    light = theme.setdefault("light", {})
-    for section in ("fileExtensions", "fileNames", "languageIds"):
-        sec = light.setdefault(section, {})
-        for k, v in theme[section].items():
-            if v in light_defs and k not in sec:
-                sec[k] = light_defs[v]
-    if theme.get("file") in light_defs:
-        light["file"] = light_defs[theme["file"]]
+    light = {}
+    for section in ("fileExtensions", "fileNames", "languageIds", "folderNames", "folderNamesExpanded"):
+        light[section] = {k: light_defs[v] for k, v in theme[section].items() if v in light_defs}
+    for single in ("file", "folder", "folderExpanded", "rootFolder", "rootFolderExpanded"):
+        if theme.get(single) in light_defs:
+            light[single] = light_defs[theme[single]]
+    theme["light"] = light
     theme["iconDefinitions"] = defs
     json.dump(theme, open(os.path.join(OUT, "orzu-icons.json"), "w"), indent=1)
-print("light plate copies:", len(light_defs))
+print("light copies:", len(light_defs), "files:", sum(1 for v in done.values() if v))
 
 svgs = os.listdir(os.path.join(OUT, "icons"))
 print(f"definitions={len(defs)} svg_files={len(svgs)} extra_vsicons_ext={extra} own={own_n}")
