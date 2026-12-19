@@ -35,6 +35,7 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
     <Description xml:space="preserve">{escape(DESCRIPTION)}</Description>
     <Tags>icons,icon-theme,theme</Tags>
     <Categories>Themes</Categories>
+    <GalleryFlags>Public</GalleryFlags>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{escape(pkg["engines"]["vscode"])}"/>
       <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/neKamita/fpi"/>
