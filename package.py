@@ -11,7 +11,14 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(ROOT, "theme")
 
+PUBLISHER = os.environ.get("ORZU_PUBLISHER", "neKamita")  # the local manual install keeps "local"
+DESCRIPTION = "Flat, bold file and folder icons with light-theme variants"
+
 pkg = json.load(open(os.path.join(THEME, "package.json")))
+pkg.update({
+    "publisher": PUBLISHER, "description": DESCRIPTION, "categories": ["Themes"],
+    "keywords": ["icons", "icon theme", "file icons", "folder icons"], "license": "MIT",
+})
 name, version, publisher = pkg["name"], pkg["version"], pkg["publisher"]
 out = os.path.join(ROOT, f"{name}-{version}.vsix")
 
@@ -20,7 +27,8 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
   <Metadata>
     <Identity Language="en-US" Id="{escape(name)}" Version="{escape(version)}" Publisher="{escape(publisher)}"/>
     <DisplayName>{escape(pkg.get("displayName", name))}</DisplayName>
-    <Description xml:space="preserve">File and folder icon theme</Description>
+    <Description xml:space="preserve">{escape(DESCRIPTION)}</Description>
+    <Tags>icons,icon-theme,theme</Tags>
     <Categories>Themes</Categories>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{escape(pkg["engines"]["vscode"])}"/>
@@ -30,6 +38,8 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
   <Dependencies/>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true"/>
   </Assets>
 </PackageManifest>
 """
@@ -38,6 +48,7 @@ content_types = """<?xml version="1.0" encoding="utf-8"?>
   <Default Extension=".json" ContentType="application/json"/>
   <Default Extension=".svg" ContentType="image/svg+xml"/>
   <Default Extension=".txt" ContentType="text/plain"/>
+  <Default Extension=".md" ContentType="text/markdown"/>
   <Default Extension=".vsixmanifest" ContentType="text/xml"/>
 </Types>
 """
@@ -45,10 +56,16 @@ content_types = """<?xml version="1.0" encoding="utf-8"?>
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("extension.vsixmanifest", manifest)
     z.writestr("[Content_Types].xml", content_types)
-    n = 0
+    z.writestr("extension/package.json", json.dumps(pkg, indent=1))
+    z.write(os.path.join(ROOT, "README.md"), "extension/README.md")
+    z.write(os.path.join(ROOT, "LICENSE"), "extension/LICENSE.txt")
+    n = 3
     for base, _, files in os.walk(THEME):
         for f in sorted(files):
             full = os.path.join(base, f)
-            z.write(full, "extension/" + os.path.relpath(full, THEME))
+            rel = os.path.relpath(full, THEME)
+            if rel == "package.json":
+                continue
+            z.write(full, "extension/" + rel)
             n += 1
 print(f"{out}: {n} files, {os.path.getsize(out) // 1024} KiB")
