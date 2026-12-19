@@ -20,6 +20,9 @@ pkg.update({
     "contributes": {"iconThemes": [{"id": "fpi", "label": "FPI", "path": "./orzu-icons.json"}]},
     "publisher": PUBLISHER, "description": DESCRIPTION, "categories": ["Themes"],
     "keywords": ["icons", "icon theme", "file icons", "folder icons"], "license": "MIT",
+    "icon": "images/logo.png",
+    "repository": {"type": "git", "url": "https://github.com/neKamita/fpi"},
+    "homepage": "https://github.com/neKamita/fpi#readme",
 })
 name, version, publisher = pkg["name"], pkg["version"], pkg["publisher"]
 out = os.path.join(ROOT, f"{name}-{version}.vsix")
@@ -34,6 +37,7 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
     <Categories>Themes</Categories>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{escape(pkg["engines"]["vscode"])}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/neKamita/fpi"/>
     </Properties>
   </Metadata>
   <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
@@ -42,6 +46,7 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/images/logo.png" Addressable="true"/>
   </Assets>
 </PackageManifest>
 """
@@ -51,6 +56,7 @@ content_types = """<?xml version="1.0" encoding="utf-8"?>
   <Default Extension=".svg" ContentType="image/svg+xml"/>
   <Default Extension=".txt" ContentType="text/plain"/>
   <Default Extension=".md" ContentType="text/markdown"/>
+  <Default Extension=".png" ContentType="image/png"/>
   <Default Extension=".vsixmanifest" ContentType="text/xml"/>
 </Types>
 """
@@ -61,7 +67,8 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("extension/package.json", json.dumps(pkg, indent=1))
     z.write(os.path.join(ROOT, "README.md"), "extension/README.md")
     z.write(os.path.join(ROOT, "LICENSE"), "extension/LICENSE.txt")
-    n = 3
+    z.write(os.path.join(ROOT, "images", "logo.png"), "extension/images/logo.png")
+    n = 4
     for base, _, files in os.walk(THEME):
         for f in sorted(files):
             full = os.path.join(base, f)
