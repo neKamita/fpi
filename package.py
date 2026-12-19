@@ -11,11 +11,13 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(ROOT, "theme")
 
-PUBLISHER = os.environ.get("ORZU_PUBLISHER", "neKamita")  # the local manual install keeps "local"
+PUBLISHER = os.environ.get("ORZU_PUBLISHER", "neKamita")  # published as FPI; the local manual install keeps "local.orzu-icons"
 DESCRIPTION = "Flat, bold file and folder icons with light-theme variants"
 
 pkg = json.load(open(os.path.join(THEME, "package.json")))
 pkg.update({
+    "name": "fpi", "displayName": "FPI",
+    "contributes": {"iconThemes": [{"id": "fpi", "label": "FPI", "path": "./orzu-icons.json"}]},
     "publisher": PUBLISHER, "description": DESCRIPTION, "categories": ["Themes"],
     "keywords": ["icons", "icon theme", "file icons", "folder icons"], "license": "MIT",
 })

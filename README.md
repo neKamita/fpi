@@ -1,6 +1,6 @@
-# Orzu Icons
+# FPI
 
-A flat file and folder icon theme for VS Code and compatible editors (VSCodium, Cursor, Windsurf).
+**F\*\*\* Paid Icons.** A free, flat file and folder icon theme for VS Code and compatible editors (VSCodium, Cursor, Windsurf).
 
 - One hue per icon in three tones, bold rounded shapes, readable at 16 px.
 - Folders: a coloured folder with a large badge and a cut-out gap around it.
@@ -9,7 +9,7 @@ A flat file and folder icon theme for VS Code and compatible editors (VSCodium, 
 
 ## Enable
 
-Open the command palette, run **Preferences: File Icon Theme** and pick **Orzu Icons**.
+Open the command palette, run **Preferences: File Icon Theme** and pick **FPI**.
 
 ## Credits
 
