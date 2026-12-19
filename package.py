@@ -6,20 +6,48 @@ Install with:  code --install-extension orzu-icons-<version>.vsix   (or cursor -
 import json
 import os
 import zipfile
+
+import accents
+from color_theme import STYLES, contributes as color_themes
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(ROOT, "theme")
 
 PUBLISHER = os.environ.get("ORZU_PUBLISHER", "nekamita")  # Open VSX namespace is lowercase  # published as FPI; the local manual install keeps "local.orzu-icons"
-DESCRIPTION = "Flat, bold file and folder icons with light-theme variants"
+DESCRIPTION = "Flat, bold file and folder icons with light-theme variants, plus 20 Material-style colour themes; folders and fonts follow the active theme"
 
 pkg = json.load(open(os.path.join(THEME, "package.json")))
 pkg.update({
     "name": "fpi", "displayName": "FPI - *uck Paid Icons",
-    "contributes": {"iconThemes": [{"id": "fpi", "label": "FPI", "path": "./orzu-icons.json"}]},
+    "main": "./extension.js",
+    "activationEvents": ["onStartupFinished", "onCommand:fpi.selectTheme"],
+    "contributes": {
+        "iconThemes": [{"id": "fpi", "label": "FPI", "path": "./orzu-icons.json"}] + accents.contributes(STYLES),
+        "themes": color_themes(),
+        "commands": [{"command": "fpi.selectTheme", "title": "Select Color Theme", "category": "FPI"}],
+        "configuration": {"title": "FPI", "properties": {
+            "fpi.folderColors": {
+                "type": "string", "enum": ["theme", "default", "off"], "default": "theme",
+                "enumDescriptions": [
+                    "Folders take the accent colour of the active FPI colour theme; with any other colour theme they keep the default FPI colours.",
+                    "Always the default FPI folder colours: icons only, whatever the colour theme.",
+                    "FPI never changes the icon theme; pick one yourself in Preferences: File Icon Theme.",
+                ],
+                "description": "How FPI folder icons follow the colour theme. Applies only while an FPI icon theme is selected.",
+            },
+            "fpi.fonts": {
+                "type": "object", "default": {},
+                "additionalProperties": {"anyOf": [
+                    {"type": "string"},
+                    {"type": "object", "properties": {"editor": {"type": "string"}, "terminal": {"type": "string"}}},
+                ]},
+                "markdownDescription": "Font per FPI colour theme, applied to the editor and the terminal while that theme is active; your own fonts come back when you switch to a theme without an entry. Keys are theme names; a High Contrast theme falls back to its base entry. The font must be installed. Example: `{\"FPI Teal\": \"JetBrains Mono\", \"FPI Clay\": {\"editor\": \"Space Grotesk\", \"terminal\": \"JetBrains Mono\"}}`",
+            },
+        }},
+    },
     "publisher": PUBLISHER, "description": DESCRIPTION, "categories": ["Themes"],
-    "keywords": ["icons", "icon theme", "file icons", "folder icons"], "license": "MIT",
+    "keywords": ["icons", "icon theme", "file icons", "folder icons", "color theme", "material", "dark theme"], "license": "MIT",
     "icon": "images/logo.png",
     "repository": {"type": "git", "url": "https://github.com/neKamita/fpi"},
     "homepage": "https://github.com/neKamita/fpi#readme",
@@ -33,7 +61,7 @@ manifest = f"""<?xml version="1.0" encoding="utf-8"?>
     <Identity Language="en-US" Id="{escape(name)}" Version="{escape(version)}" Publisher="{escape(publisher)}"/>
     <DisplayName>{escape(pkg.get("displayName", name))}</DisplayName>
     <Description xml:space="preserve">{escape(DESCRIPTION)}</Description>
-    <Tags>icons,icon-theme,theme</Tags>
+    <Tags>icons,icon-theme,theme,color-theme</Tags>
     <Categories>Themes</Categories>
     <GalleryFlags>Public</GalleryFlags>
     <Properties>
@@ -58,6 +86,7 @@ content_types = """<?xml version="1.0" encoding="utf-8"?>
   <Default Extension=".txt" ContentType="text/plain"/>
   <Default Extension=".md" ContentType="text/markdown"/>
   <Default Extension=".png" ContentType="image/png"/>
+  <Default Extension=".js" ContentType="application/javascript"/>
   <Default Extension=".vsixmanifest" ContentType="text/xml"/>
 </Types>
 """
@@ -70,6 +99,16 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(ROOT, "LICENSE"), "extension/LICENSE.txt")
     z.write(os.path.join(ROOT, "images", "logo.png"), "extension/images/logo.png")
     n = 4
+    z.write(os.path.join(ROOT, "extension", "extension.js"), "extension/extension.js")
+    n += 1
+    for key, p in STYLES.items():
+        for rel, data in accents.build(key, p["name"], p["accent"], bool(p.get("light"))):
+            z.writestr("extension/" + rel, data)
+            n += 1
+    colors = os.path.join(ROOT, "color-themes")
+    for f in sorted(os.listdir(colors)):
+        z.write(os.path.join(colors, f), "extension/color-themes/" + f)
+        n += 1
     for base, _, files in os.walk(THEME):
         for f in sorted(files):
             full = os.path.join(base, f)

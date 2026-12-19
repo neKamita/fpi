@@ -28,16 +28,44 @@ Closed and open:
 
 ![File icons on a light theme](https://raw.githubusercontent.com/neKamita/fpi/main/images/files-light.png)
 
+## Colour themes
+
+Twenty colour themes ship with the icons: **Teal**, **Palenight**, **Darker**, **Ocean**, **Forest**,
+**Carbon**, **Slate**, **Clay**, **Midnight** and the light **Dune**, each also in a **High Contrast**
+version. Every theme has its own accent colour, used for tabs, badges and text selection
+(the editor, the terminal and agent panels such as Claude Code).
+
+**Folders follow the theme.** With an FPI icon theme selected, picking an FPI colour theme switches the
+icons to a set whose folders are painted in that theme's accent. With any other colour theme
+the folders keep the default FPI colours. For the default colours everywhere (icons only), set
+`"fpi.folderColors": "default"`; `"off"` stops FPI from changing the icon theme at all. To see the folders change while you browse the list,
+use **FPI: Select Color Theme** from the command palette: the built-in theme picker only tells extensions
+which theme you chose once you press Enter. The accent icon sets can also be picked by hand
+(**Preferences: File Icon Theme**, e.g. **FPI Clay**).
+
+**A font per theme.** Map theme names to fonts in `settings.json`; the font is applied to the editor and
+the terminal while that theme is active, and your own fonts come back when you switch to a theme
+without an entry. A High Contrast theme uses its base theme's entry. The fonts must be installed.
+
+```json
+"fpi.fonts": {
+  "FPI Teal": "JetBrains Mono",
+  "FPI Clay": { "editor": "Space Grotesk", "terminal": "JetBrains Mono" }
+}
+```
+
 ## Enable
 
 Open the command palette, run **Preferences: File Icon Theme** and pick **FPI**.
+For a colour theme, run **Preferences: Color Theme** and pick one of the **FPI** themes.
 
 ## Credits
 
 The file and folder mappings and the base artwork come from
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) and
 [vscode-icons](https://github.com/vscode-icons/vscode-icons), both under the MIT license; their license
-texts ship with the extension. Every icon is restyled by this project's build scripts, and a set of icons
+texts ship with the extension. The Teal, Palenight, Darker and Ocean palettes and the
+syntax colours come from [material.vim](https://github.com/kaicataldo/material.vim) (MIT, Kai Cataldo). Every icon is restyled by this project's build scripts, and a set of icons
 is drawn by hand. Product logos remain the trademarks of their owners.
 
 ## License
