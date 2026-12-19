@@ -59,6 +59,20 @@ FOLDERS = {
     "import": ("#afb42b",
                '<rect x="6" y="6.2" width="9.6" height="9.6" rx="2.6" stroke-width=".6"/>',
                '<path d="M13 8.8 8.8 13M8.4 9.4v3.6H12" fill="none" stroke-width="1.5"/>'),
+    # forgejo: a tile with a forked path (two nodes up, one down) cut out
+    "forgejo": ("#ff6d00",
+                '<rect x="6" y="6.2" width="9.6" height="9.6" rx="2.6" stroke-width=".6"/>',
+                '<path d="M8.8 8.8v1.4a2 2 0 0 0 2 2M12.8 8.8v1.4a2 2 0 0 1-2 2v1.4" fill="none" stroke-width="1.2"/>'
+                '<circle cx="8.8" cy="8.6" r="1.1" stroke="none"/><circle cx="12.8" cy="8.6" r="1.1" stroke="none"/>'
+                '<circle cx="10.8" cy="13.8" r="1.1" stroke="none"/>'),
+    # bower: a round bird (body disc) with an eye and a wing arc cut out
+    "bower": ("#ffb300",
+              '<circle cx="10.8" cy="11" r="5"/>',
+              '<circle cx="12.6" cy="9.4" r="1" stroke="none"/><path d="M7.8 12.2c1.4 1.6 3.6 1.8 5.2.6" fill="none" stroke-width="1.2"/>'),
+    # aurelia: a tile crossed by three diagonal stripes
+    "aurelia": ("#f06292",
+                '<rect x="6" y="6.2" width="9.6" height="9.6" rx="2.6" stroke-width=".6"/>',
+                '<path d="M6.4 12.4l6-6M8.6 15.4l7-7" fill="none" stroke-width="1.1"/>'),
 }
 
 if __name__ == "__main__":

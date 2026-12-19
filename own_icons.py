@@ -189,6 +189,17 @@ MORE2 = {
 }
 ICONS.update(MORE2)
 
+MORE3 = {
+    # wit (WebAssembly interface types): bold W on a teal plate
+    "wit": svg(plate(TEAL) + stroke("M3.4 4.6 5.2 11.4 8 6.6l2.8 4.8 1.8-6.8", tone(TEAL, "light"), 1.9)),
+    # tsdoc: a bold six-arm asterisk on a green plate
+    "tsdoc": svg(plate(GREEN) + stroke("M8 3.6v8.8M4.2 5.8l7.6 4.4M4.2 10.2l7.6-4.4", tone(GREEN, "light"), 2.0)),
+    # skill: a hexagon with an inner hexagon ring cut out
+    "skill": svg(f'<path d="M8 1.2 14 4.6v6.8L8 14.8 2 11.4V4.6z" fill="{tone(INDIGO, "base")}" stroke="{tone(INDIGO, "base")}" stroke-width="1" stroke-linejoin="round"/>'
+                 + f'<path d="M8 4.6 11 6.3v3.4L8 11.4 5 9.7V6.3z" fill="none" stroke="{CUT}" stroke-width="1.5" stroke-linejoin="round"/>'),
+}
+ICONS.update(MORE3)
+
 if __name__ == "__main__":
     for name, text in ICONS.items():
         open(os.path.join(OUT, name + ".svg"), "w").write(text)

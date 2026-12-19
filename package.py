@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Pack theme/ into an installable .vsix (a zip with a manifest), no vsce needed.
+
+Install with:  code --install-extension orzu-icons-<version>.vsix   (or cursor --install-extension ...)
+"""
+import json
+import os
+import zipfile
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+THEME = os.path.join(ROOT, "theme")
+
+pkg = json.load(open(os.path.join(THEME, "package.json")))
+name, version, publisher = pkg["name"], pkg["version"], pkg["publisher"]
+out = os.path.join(ROOT, f"{name}-{version}.vsix")
+
+manifest = f"""<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Language="en-US" Id="{escape(name)}" Version="{escape(version)}" Publisher="{escape(publisher)}"/>
+    <DisplayName>{escape(pkg.get("displayName", name))}</DisplayName>
+    <Description xml:space="preserve">File and folder icon theme</Description>
+    <Categories>Themes</Categories>
+    <Properties>
+      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{escape(pkg["engines"]["vscode"])}"/>
+    </Properties>
+  </Metadata>
+  <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
+  <Dependencies/>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
+  </Assets>
+</PackageManifest>
+"""
+content_types = """<?xml version="1.0" encoding="utf-8"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension=".json" ContentType="application/json"/>
+  <Default Extension=".svg" ContentType="image/svg+xml"/>
+  <Default Extension=".txt" ContentType="text/plain"/>
+  <Default Extension=".vsixmanifest" ContentType="text/xml"/>
+</Types>
+"""
+
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr("extension.vsixmanifest", manifest)
+    z.writestr("[Content_Types].xml", content_types)
+    n = 0
+    for base, _, files in os.walk(THEME):
+        for f in sorted(files):
+            full = os.path.join(base, f)
+            z.write(full, "extension/" + os.path.relpath(full, THEME))
+            n += 1
+print(f"{out}: {n} files, {os.path.getsize(out) // 1024} KiB")
