@@ -2,7 +2,7 @@
 
 <h1 align="center">FPI</h1>
 
-<p align="center"><b>Fuck Paid Icons.</b> A free, flat file and folder icon theme for VS Code and compatible editors
+<p align="center"><b>*uck Paid Icons.</b> A free, flat file and folder icon theme for VS Code and compatible editors
 (VSCodium, Cursor, Windsurf).</p>
 
 ![Explorer in dark and light themes](https://raw.githubusercontent.com/neKamita/fpi/main/images/explorer.png)
