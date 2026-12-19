@@ -1,9 +1,9 @@
-<p align="center"><img src="https://raw.githubusercontent.com/neKamita/fpi/main/images/logo.png" width="128" alt="FPI logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/neKamita/fpi/main/images/logo.png" width="128" alt="Freeloader logo"></p>
 
-<h1 align="center">FPI</h1>
+<h1 align="center">Freeloader - Icons & Themes</h1>
 
-<p align="center"><b>*uck Paid Icons.</b> A free, flat file and folder icon theme for VS Code and compatible editors
-(VSCodium, Cursor, Windsurf).</p>
+<p align="center">Free file and folder icons and 20 colour themes for VS Code and compatible editors
+(VSCodium, Cursor, Windsurf). Folders take the colour of your theme. Formerly <b>FPI</b>.</p>
 
 ![Explorer in dark and light themes](https://raw.githubusercontent.com/neKamita/fpi/main/images/explorer.png)
 
@@ -62,8 +62,9 @@ without an entry. A High Contrast theme uses its base theme's entry. The fonts m
 
 ## Enable
 
-Open the command palette, run **Preferences: File Icon Theme** and pick **FPI**.
-For a colour theme, run **Preferences: Color Theme** and pick one of the **FPI** themes.
+Open the command palette, run **Preferences: File Icon Theme** and pick **Freeloader**.
+For a colour theme, run **Preferences: Color Theme** and pick one of the **FPI** themes
+(the colour themes, the settings and the commands keep the FPI name, so existing setups keep working).
 
 ## Credits
 

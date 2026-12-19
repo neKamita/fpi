@@ -15,15 +15,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(ROOT, "theme")
 
 PUBLISHER = os.environ.get("ORZU_PUBLISHER", "nekamita")  # Open VSX namespace is lowercase  # published as FPI; the local manual install keeps "local.orzu-icons"
-DESCRIPTION = "Flat, bold file and folder icons with light-theme variants, plus 20 Material-style colour themes; folders and fonts follow the active theme"
+DESCRIPTION = "Free file and folder icons plus 20 colour themes; folders and fonts follow the active theme"
 
 pkg = json.load(open(os.path.join(THEME, "package.json")))
 pkg.update({
-    "name": "fpi", "displayName": "FPI - *uck Paid Icons",
+    "name": "fpi", "displayName": "Freeloader - Icons & Themes",
     "main": "./extension.js",
     "activationEvents": ["onStartupFinished", "onCommand:fpi.selectTheme"],
     "contributes": {
-        "iconThemes": [{"id": "fpi", "label": "FPI", "path": "./orzu-icons.json"}] + accents.contributes(STYLES),
+        "iconThemes": [{"id": "fpi", "label": "Freeloader", "path": "./orzu-icons.json"}] + accents.contributes(STYLES),
         "themes": color_themes(),
         "commands": [{"command": "fpi.selectTheme", "title": "Select Color Theme", "category": "FPI"}],
         "configuration": {"title": "FPI", "properties": {
